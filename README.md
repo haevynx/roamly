@@ -84,33 +84,40 @@
 
 ```mermaid
 flowchart LR
-  subgraph Mobile["Flutter Mobile App (iOS & Android)"]
-    UI["Apple Liquid Glass UI\nRiverpod + GoRouter"]
-    SQLite["SQLite Local DB\n+ Sync Outbox"]
-    Map["MapLibre GL\nApple Day/Night + Offline Fallback"]
-    Native["Apple/Google Sign-In\nRevenueCat · Sentry · Notifications"]
+  subgraph Mobile["Flutter Mobile App (iOS and Android)"]
+    UI["Apple Liquid Glass UI<br/>Riverpod and GoRouter"]
+    SQLite["SQLite Local DB<br/>Sync Outbox"]
+    Map["MapLibre GL<br/>Apple Day/Night and Offline Fallback"]
+    Native["Apple and Google Sign-In<br/>RevenueCat, Sentry, Alerts"]
     UI <--> SQLite
     UI <--> Map
     UI <--> Native
   end
 
   subgraph API["FastAPI Backend (Python 3.12+)"]
-    Auth["JWT + Email OTP (Resend)\nApple / Google OAuth"]
-    Planner["AI Planner (SSE)\nCo-pilot Chat & Route Optimizer"]
-    Hub["Trip Hub CRUD\nExpenses · Packing · AI Booking Parser"]
-    Geo["PostGIS Places · Open-Meteo Weather\nLive FX Rates · PMTiles Catalog"]
+    Auth["JWT and Email OTP (Resend)<br/>Apple and Google OAuth"]
+    Planner["AI Planner (SSE)<br/>Co-pilot Chat and Route Optimizer"]
+    Hub["Trip Hub CRUD<br/>Budget, Packing, AI Parser"]
+    Geo["PostGIS Places and Weather<br/>FX Rates and PMTiles Catalog"]
   end
 
   subgraph Data["Infrastructure"]
-    PG[("PostgreSQL 16\n+ PostGIS")]
+    PG[("PostgreSQL 16<br/>PostGIS")]
     Redis[("Redis 7")]
-    R2[("Cloudflare R2 / MinIO\n.pmtiles Packs")]
+    R2[("Cloudflare R2 / MinIO<br/>PMTiles Packs")]
   end
 
-  Mobile <-->|"REST + SSE + Sync"| API
-  API <--> PG
-  API <--> Redis
-  API <--> R2
+  UI <-->|REST + SSE + Sync| Planner
+  UI <-->|Auth and Pro| Auth
+  UI <-->|Trip Hub| Hub
+  Map <-->|Geo and Packs| Geo
+
+  Auth --> PG
+  Planner --> PG
+  Hub --> PG
+  Geo --> PG
+  Planner --> Redis
+  Geo --> R2
 ```
 
 ---
