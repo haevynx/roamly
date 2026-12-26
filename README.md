@@ -16,42 +16,56 @@
     <img src="https://img.shields.io/badge/MapLibre%20GL-PMTiles%20Offline-396CB2?style=flat-square&logo=mapbox&logoColor=white" alt="MapLibre" />
     <img src="https://img.shields.io/badge/i18n-VI%20%7C%20EN-DCF95C?style=flat-square&labelColor=141518" alt="VI/EN" />
   </p>
+
+  <p>
+    <a href="#product-showcase">Showcase</a> •
+    <a href="#highlights--features">Features</a> •
+    <a href="#system-architecture">Architecture</a> •
+    <a href="#tech-stack">Tech Stack</a> •
+    <a href="#key-api-endpoints">API</a> •
+    <a href="#quick-start">Quick Start</a>
+  </p>
+
+  <br />
+
+  <img src="docs/screenshots/showcase-hero.png" alt="Roamly Travel OS — Hero Showcase" width="100%" />
 </div>
 
 ---
 
-## Screenshots
+## Product Showcase
 
-<table>
-  <tr>
-    <td align="center" width="33%">
-      <img src="docs/screenshots/01_home_explore.png" alt="Home & Explore" width="250" /><br />
-      <sub><strong>Home & Curated Discovery</strong><br />Editorial light theme, favorites & offline-ready trips</sub>
-    </td>
-    <td align="center" width="33%">
-      <img src="docs/screenshots/02_custom_map_phuquoc.png" alt="Custom Apple Maps & OSRM Routing" width="250" /><br />
-      <sub><strong>Custom Apple-Style Vector Map</strong><br />Real OSRM driving route, numbered pins & live callout</sub>
-    </td>
-    <td align="center" width="33%">
-      <img src="docs/screenshots/03_map_hoian_controls.png" alt="Interactive Map Command Dock" width="250" /><br />
-      <sub><strong>Interactive Map Command Dock</strong><br />Day switcher, stop progress ring & offline pack download</sub>
-    </td>
-  </tr>
-  <tr>
-    <td align="center" width="33%">
-      <img src="docs/screenshots/04_trip_detail_dark.png" alt="Trip Command Center Dark Mode" width="250" /><br />
-      <sub><strong>Trip Command Center (Dark Mode)</strong><br />4-tab hub, live weather, route optimizer & AI Swap</sub>
-    </td>
-    <td align="center" width="33%">
-      <img src="docs/screenshots/05_trips_library_dark.png" alt="All Trips Library Dark Mode" width="250" /><br />
-      <sub><strong>Searchable Trips Library</strong><br />Instant search, favorites filter & swipe-to-delete</sub>
-    </td>
-    <td align="center" width="33%">
-      <img src="docs/screenshots/06_settings_pro_light.png" alt="Settings, Roamly Pro & Multi-Currency" width="250" /><br />
-      <sub><strong>Roamly Pro & Preferences</strong><br />VI/EN, Light/Dark, multi-currency FX & reminders</sub>
-    </td>
-  </tr>
-</table>
+### Grounded AI Planning & Command Center
+
+<p align="center">
+  <img src="docs/screenshots/showcase-discovery-ai.png" alt="Roamly — Discovery, AI Trip Wizard, Command Center & Co-pilot" width="100%" />
+</p>
+
+### Custom Apple-Style Vector Maps, Offline `.pmtiles` & Roamly Pro
+
+<p align="center">
+  <img src="docs/screenshots/showcase-maps-offline.png" alt="Roamly — Vector Maps, OSRM Routing, Offline PMTiles & Pro Preferences" width="100%" />
+</p>
+
+<details>
+<summary><b>Inspect Individual Full-Resolution Screenshots (10 Captures)</b></summary>
+<br />
+
+**Discovery & AI Planning:**
+[01. Home Explore (VI · Light)](docs/screenshots/01_home_explore.png) ·
+[02. Home Explore (EN · Dark)](docs/screenshots/08_home_dark_en.png) ·
+[03. AI Trip Wizard](docs/screenshots/07_ai_wizard.png) ·
+[04. Trip Command Center (Dark)](docs/screenshots/04_trip_detail_dark.png) ·
+[05. AI Co-pilot Stop Swap](docs/screenshots/10_ai_copilot.png) ·
+[06. Trips Library (Dark)](docs/screenshots/05_trips_library_dark.png)
+
+**Vector Maps, Offline & Pro:**
+[07. Phú Quốc OSRM Map](docs/screenshots/02_custom_map_phuquoc.png) ·
+[08. Hội An Command Dock](docs/screenshots/03_map_hoian_controls.png) ·
+[09. Offline Pack `.pmtiles` (Night)](docs/screenshots/09_offline_map_dark.png) ·
+[10. Roamly Pro & FX](docs/screenshots/06_settings_pro_light.png)
+
+</details>
 
 ---
 
@@ -166,7 +180,7 @@ roamly/
 │       │   ├── db/                     # SQLAlchemy + GeoAlchemy2 models
 │       │   └── services/               # Grounded AI planner, Resend email sender
 │       └── tests/                      # Async pytest suite
-├── docs/screenshots/                   # App icon & showcase screenshots
+├── docs/screenshots/                   # App icon, 3 Editorial Bento showcases & 10 full-res captures
 ├── infra/                              # Docker Compose (PostGIS, Redis, MinIO) & API Dockerfile
 ├── scripts/                            # Vietnam POI seeders & offline .pmtiles generator
 ├── Makefile                            # One-command dev, lint & test tasks
