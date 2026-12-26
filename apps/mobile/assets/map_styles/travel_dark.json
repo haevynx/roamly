@@ -1,0 +1,17 @@
+{
+  "version": 8,
+  "name": "Roamly OLED Dark",
+  "sources": {
+    "protomaps": {
+      "type": "vector",
+      "url": "pmtiles://https://maps.roamly.app/vn/da-lat-v1.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "background",
+      "type": "background",
+      "paint": { "background-color": "#0A0A0C" }
+    }
+  ]
+}

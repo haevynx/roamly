@@ -1,0 +1,40 @@
+{
+  "@@locale": "vi",
+  "appTitle": "Roamly",
+  "tabTrips": "Chuyến đi",
+  "tabPlan": "Tạo AI",
+  "tabMap": "Bản đồ",
+  "tabSettings": "Cài đặt",
+  "homeGreeting": "Chuyến đi tiếp theo của bạn?",
+  "homeSubtitle": "Lịch trình chuẩn xác, bản đồ chạy offline mượt mà.",
+  "quickPlanCta": "Lên kế hoạch bằng AI",
+  "savedTripsTitle": "Chuyến đi của bạn",
+  "offlineReady": "Sẵn sàng Offline",
+  "verifiedPlaces": "{count} địa điểm đã xác thực",
+  "@verifiedPlaces": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "wizardTitle": "Tạo lịch trình AI",
+  "wizardDestinationHint": "Bạn muốn đi đâu? (vd: Đà Lạt, Đà Nẵng...)",
+  "wizardDaysLabel": "Số ngày",
+  "wizardTravelersLabel": "Số người",
+  "wizardInterestsLabel": "Phong cách chuyến đi",
+  "wizardGenerateCta": "Tạo lịch trình ngay",
+  "wizardGenerating": "AI đang ghép cụm địa điểm thật...",
+  "interestFood": "Ẩm thực",
+  "interestCafe": "Cà phê",
+  "interestNature": "Thiên nhiên",
+  "interestCulture": "Văn hóa",
+  "mapSearchHint": "Tìm quán ăn, điểm tham quan...",
+  "mapOfflinePackTitle": "Gói bản đồ Vector Offline",
+  "mapDownloadPack": "Tải 16.4 MB",
+  "mapDownloaded": "Đã lưu offline",
+  "settingsTitle": "Cài đặt",
+  "settingsLanguage": "Ngôn ngữ",
+  "settingsAppearance": "Giao diện",
+  "settingsProTitle": "Nâng cấp Roamly Pro",
+  "settingsProSubtitle": "Tải bản đồ Offline không giới hạn & AI chuyên sâu",
+  "settingsDeleteAccount": "Xóa tài khoản"
+}

@@ -1,0 +1,46 @@
+services:
+  postgres:
+    image: postgis/postgis:16-3.4-alpine
+    container_name: roamly-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-roamly}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-roamly_dev_password}
+      POSTGRES_DB: ${POSTGRES_DB:-roamly}
+    ports:
+      - "5432:5432"
+    volumes:
+      - roamly_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U roamly -d roamly"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:7.4-alpine
+    container_name: roamly-redis
+    restart: unless-stopped
+    command: ["redis-server", "--appendonly", "yes"]
+    ports:
+      - "6379:6379"
+    volumes:
+      - roamly_redisdata:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  maps-cdn:
+    image: nginx:alpine
+    container_name: roamly-r2-local
+    restart: unless-stopped
+    ports:
+      - "9000:80"
+    volumes:
+      - ./local_r2:/usr/share/nginx/html/roamly-maps:ro
+
+volumes:
+  roamly_pgdata:
+  roamly_redisdata:

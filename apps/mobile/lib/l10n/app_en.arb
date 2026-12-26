@@ -1,0 +1,40 @@
+{
+  "@@locale": "en",
+  "appTitle": "Roamly",
+  "tabTrips": "Trips",
+  "tabPlan": "AI Plan",
+  "tabMap": "Map",
+  "tabSettings": "Settings",
+  "homeGreeting": "Where to next?",
+  "homeSubtitle": "Verified itineraries with true offline vector maps.",
+  "quickPlanCta": "Plan with AI",
+  "savedTripsTitle": "Your Trips",
+  "offlineReady": "Offline Ready",
+  "verifiedPlaces": "{count} verified places",
+  "@verifiedPlaces": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "wizardTitle": "AI Trip Planner",
+  "wizardDestinationHint": "Where to? (e.g., Da Lat, Tokyo...)",
+  "wizardDaysLabel": "Days",
+  "wizardTravelersLabel": "Travelers",
+  "wizardInterestsLabel": "Travel Style",
+  "wizardGenerateCta": "Generate Itinerary",
+  "wizardGenerating": "Grounding verified places...",
+  "interestFood": "Local Food",
+  "interestCafe": "Cafes",
+  "interestNature": "Nature",
+  "interestCulture": "Culture",
+  "mapSearchHint": "Search restaurants, sights...",
+  "mapOfflinePackTitle": "Offline Vector Map Pack",
+  "mapDownloadPack": "Download 16.4 MB",
+  "mapDownloaded": "Saved Offline",
+  "settingsTitle": "Settings",
+  "settingsLanguage": "Language",
+  "settingsAppearance": "Appearance",
+  "settingsProTitle": "Upgrade to Roamly Pro",
+  "settingsProSubtitle": "Unlimited Offline City Maps & Advanced AI",
+  "settingsDeleteAccount": "Delete Account"
+}

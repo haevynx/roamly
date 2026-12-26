@@ -1,0 +1,49 @@
+name: Roamly Monorepo CI
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main, develop]
+
+jobs:
+  api:
+    name: FastAPI Lint, Typecheck & Tests
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/api
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: uv sync --dev
+      - name: Lint (Ruff)
+        run: uv run ruff check .
+      - name: Typecheck (Mypy)
+        run: uv run mypy app
+      - name: Unit Tests (Pytest)
+        run: uv run pytest -v
+
+  mobile:
+    name: Flutter Analyze & Tests
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/mobile
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - name: Get packages & generate l10n
+        run: |
+          flutter pub get
+          flutter gen-l10n
+      - name: Analyze
+        run: flutter analyze
+      - name: Run tests
+        run: flutter test
